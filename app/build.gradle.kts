@@ -14,7 +14,7 @@ val hasReleaseSigning = releaseStoreFile != null &&
 
 android {
     namespace = "com.astrosodo.roxy"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.astrosodo.roxy"
