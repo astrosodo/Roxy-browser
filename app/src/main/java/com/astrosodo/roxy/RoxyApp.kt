@@ -10,10 +10,10 @@ class RoxyApp : Application() {
         HistoryStore.init(this)
         when (RoxyPrefs.language) {
             "ar" -> AppCompatDelegate.setApplicationLocales(
-                androidx.core.os.LocaleListCompat.forLanguageTag("ar")
+                androidx.core.os.LocaleListCompat.create(java.util.Locale.forLanguageTag("ar"))
             )
             "en" -> AppCompatDelegate.setApplicationLocales(
-                androidx.core.os.LocaleListCompat.forLanguageTag("en")
+                androidx.core.os.LocaleListCompat.create(java.util.Locale.forLanguageTag("en"))
             )
         }
         AppCompatDelegate.setDefaultNightMode(RoxyPrefs.darkMode)

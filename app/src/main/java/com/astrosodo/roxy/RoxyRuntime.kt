@@ -54,7 +54,7 @@ object RoxyRuntime {
                 "roxy-shield@astrosodo"
             )
             .accept(
-                { Log.i("Roxy", "Built-in add-on ready: ${it.id}") },
+                { Log.i("Roxy", "Built-in add-on ready: ${it?.id}") },
                 { e -> Log.w("Roxy", "Built-in add-on failed", e) }
             )
     }

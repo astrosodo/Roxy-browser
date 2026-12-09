@@ -73,8 +73,8 @@ class SettingsActivity : AppCompatActivity() {
             val lang = listOf("system", "ar", "en")[pos]
             RoxyPrefs.language = lang
             val locales = when (lang) {
-                "ar" -> LocaleListCompat.forLanguageTag("ar")
-                "en" -> LocaleListCompat.forLanguageTag("en")
+                "ar" -> LocaleListCompat.create(java.util.Locale.forLanguageTag("ar"))
+                "en" -> LocaleListCompat.create(java.util.Locale.forLanguageTag("en"))
                 else -> LocaleListCompat.getEmptyLocaleList()
             }
             AppCompatDelegate.setApplicationLocales(locales)
@@ -202,7 +202,7 @@ class SettingsActivity : AppCompatActivity() {
             this.hint = hint
             setTextColor(resources.getColor(R.color.roxy_text, theme))
             setHintTextColor(resources.getColor(R.color.roxy_text_secondary, theme))
-            singleLine = true
+            isSingleLine = true
             addTextChangedListener(object : android.text.TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
                 override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
