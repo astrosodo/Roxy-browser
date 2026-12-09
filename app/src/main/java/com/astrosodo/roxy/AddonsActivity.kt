@@ -55,8 +55,8 @@ class AddonsActivity : AppCompatActivity() {
         RoxyRuntime.get(this).getWebExtensionController()
             .list()
             .accept(
-                { extensions -> runOnUiThread { render(extensions) } },
-                { error -> runOnUiThread { toast(error.message ?: "Failed to list add-ons") } }
+                { extensions -> runOnUiThread { render(extensions.orEmpty()) } },
+                { error -> runOnUiThread { toast(error?.message ?: "Failed to list add-ons") } }
             )
     }
 
@@ -113,7 +113,7 @@ class AddonsActivity : AppCompatActivity() {
                     val controller = RoxyRuntime.get(this@AddonsActivity).getWebExtensionController()
                     val source = WebExtensionController.EnableSource.USER
                     val result = if (enabled) controller.disable(ext, source) else controller.enable(ext, source)
-                    result.accept({ runOnUiThread { loadAddons() } }, { e -> runOnUiThread { toast(e.message ?: "Error") } })
+                    result.accept({ runOnUiThread { loadAddons() } }, { e -> runOnUiThread { toast(e?.message ?: "Error") } })
                 }
             }
             val remove = Button(this).apply {
@@ -121,7 +121,7 @@ class AddonsActivity : AppCompatActivity() {
                 setOnClickListener {
                     RoxyRuntime.get(this@AddonsActivity).getWebExtensionController()
                         .uninstall(ext)
-                        .accept({ runOnUiThread { loadAddons() } }, { e -> runOnUiThread { toast(e.message ?: "Error") } })
+                        .accept({ runOnUiThread { loadAddons() } }, { e -> runOnUiThread { toast(e?.message ?: "Error") } })
                 }
             }
             actions.addView(toggle)
