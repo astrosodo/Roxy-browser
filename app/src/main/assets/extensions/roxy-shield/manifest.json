@@ -1,0 +1,21 @@
+{
+  "manifest_version": 2,
+  "name": "Roxy Shield",
+  "version": "1.0.0",
+  "description": "Built-in lightweight ad and tracker element filter for Roxy Browser.",
+  "id": "roxy-shield@astrosodo",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "roxy-shield@astrosodo",
+      "strict_min_version": "115.0"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

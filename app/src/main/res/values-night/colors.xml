@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="roxy_primary">#9B7BFF</color>
+    <color name="roxy_primary_dark">#3A216F</color>
+    <color name="roxy_accent">#4BE3D2</color>
+    <color name="roxy_bg">#100F17</color>
+    <color name="roxy_surface">#1B1927</color>
+    <color name="roxy_text">#F2EFFA</color>
+    <color name="roxy_text_secondary">#B4AEC9</color>
+    <color name="roxy_divider">#302C42</color>
+    <color name="roxy_tab">#2C2547</color>
+    <color name="roxy_icon">#C6BEDF</color>
+</resources>

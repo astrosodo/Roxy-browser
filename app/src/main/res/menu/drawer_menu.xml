@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_new_tab" android:icon="@drawable/ic_add" android:title="@string/new_tab" />
+    <item android:id="@+id/action_private_tab" android:icon="@drawable/ic_shield" android:title="@string/incognito" />
+    <item android:id="@+id/action_bookmarks" android:icon="@drawable/ic_star" android:title="@string/bookmarks" />
+    <item android:id="@+id/action_history" android:icon="@drawable/ic_history" android:title="@string/history" />
+    <item android:id="@+id/action_addons" android:icon="@drawable/ic_extensions" android:title="@string/addons" />
+    <item android:id="@+id/action_settings" android:icon="@drawable/ic_settings" android:title="@string/settings" />
+    <item android:id="@+id/action_share" android:icon="@drawable/ic_menu" android:title="@string/share" />
+    <item android:id="@+id/action_clear" android:icon="@drawable/ic_close" android:title="@string/clear_data" />
+    <item android:id="@+id/action_about" android:icon="@drawable/ic_engine" android:title="@string/about" />
+</menu>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Roxy" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/roxy_primary</item>
+        <item name="colorPrimaryDark">@color/roxy_primary_dark</item>
+        <item name="colorSecondary">@color/roxy_accent</item>
+        <item name="android:colorBackground">@color/roxy_bg</item>
+        <item name="colorSurface">@color/roxy_surface</item>
+        <item name="colorOnSurface">@color/roxy_text</item>
+        <item name="android:textColorPrimary">@color/roxy_text</item>
+        <item name="android:textColorSecondary">@color/roxy_text_secondary</item>
+        <item name="android:windowBackground">@color/roxy_bg</item>
+        <item name="android:navigationBarColor">@color/roxy_surface</item>
+        <item name="android:statusBarColor">@color/roxy_primary_dark</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.Material</item>
+    </style>
+
+    <style name="Theme.Roxy.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog.Alert" />
+</resources>
