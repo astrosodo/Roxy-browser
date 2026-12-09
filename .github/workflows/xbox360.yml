@@ -1,0 +1,94 @@
+name: Build Roxy Music 360 (XEX)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'xbox360/**'
+      - '.github/workflows/xbox360.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-xex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential bison flex texinfo \
+            libgmp-dev libmpfr-dev libmpc-dev curl xz-utils patch python3 \
+            cmake ninja-build git
+
+      - name: Clone xsdk
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/xenosworks/xsdk.git "$RUNNER_TEMP/xsdk"
+          git -C "$RUNNER_TEMP/xsdk" checkout --quiet 9e6de98f6b5d737bce0fecd2864edae94bdd2637
+          echo "XSDK=$RUNNER_TEMP/xsdk" >> "$GITHUB_ENV"
+          echo "PREFIX=$RUNNER_TEMP/xsdk-gcc" >> "$GITHUB_ENV"
+
+      - name: Build PowerPC cross toolchain (~30-60 min)
+        run: |
+          set -euo pipefail
+          PREFIX="$RUNNER_TEMP/xsdk-gcc" WORK="$RUNNER_TEMP/xsdk-gcc-work" JOBS=4 \
+            bash "$RUNNER_TEMP/xsdk/tools/toolchain/build.sh"
+          "$RUNNER_TEMP/xsdk-gcc/bin/powerpc-xsdk-elf-gcc" --version | head -1
+
+      - name: Free build scratch space
+        run: rm -rf "$RUNNER_TEMP/xsdk-gcc-work"
+
+      - name: Build libxsdk
+        run: |
+          set -euo pipefail
+          make -C "$RUNNER_TEMP/xsdk" -j4 \
+            TOOLCHAIN="$RUNNER_TEMP/xsdk-gcc/bin/powerpc-xsdk-elf-" build/libxsdk.a
+          test -s "$RUNNER_TEMP/xsdk/build/libxsdk.a"
+
+      - name: Build Roxy Music 360 XEX
+        run: |
+          set -euo pipefail
+          cmake -S xbox360/roxy-music -B build-x360 -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/xsdk/cmake/xsdk.cmake" \
+            -DXSDK_TOOLCHAIN="$RUNNER_TEMP/xsdk-gcc" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-x360
+          test -s build-x360/roxy_music.xex
+
+      - name: Prepare release files
+        run: |
+          cp build-x360/roxy_music.xex RoxyMusic360.xex
+          cp xbox360/roxy-music/README.md RoxyMusic360-README.md
+          ls -lh RoxyMusic360.xex
+
+      - name: Upload XEX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoxyMusic360
+          path: |
+            RoxyMusic360.xex
+            RoxyMusic360-README.md
+          if-no-files-found: error
+
+      - name: Publish second GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.0-roxy-music
+          name: Roxy Music 360 (homebrew XEX)
+          body: |
+            Roxy Music 360 — a small offline OGG/WAV music player for modified Xbox 360 (RGH/JTAG).
+            Built from scratch with xsdk. Not a BitChord port (impossible on this hardware).
+            See RoxyMusic360-README.md for controls and limits.
+          generate_release_notes: true
+          overwrite_files: true
+          files: |
+            RoxyMusic360.xex
+            RoxyMusic360-README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
