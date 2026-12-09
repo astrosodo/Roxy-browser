@@ -15,9 +15,9 @@ A private, fast, deeply customizable Android browser built on **GeckoView** (the
 
 ### Important note about add-ons / ملاحظة مهمة عن الإضافات
 
-GeckoView runs **Firefox WebExtensions** only. Chrome/Chromium extensions (`MV3`, `chrome.*` APIs) are **not compatible** and cannot be supported by this engine. Add-ons imported here must be valid Firefox WebExtension packages.
+GeckoView runs **Firefox WebExtensions** only. Chrome/Chromium extensions (`MV3`, `chrome.*` APIs) are **not compatible** and cannot be supported by this engine. Files imported from disk must be Mozilla-signed Firefox add-ons (`INSTALLATION_METHOD_FROM_FILE` still validates the signature). A built-in unsigned add-on (`Roxy Shield`) is bundled in `assets/` via `installBuiltIn`.
 
-> محرك Gecko لا يشغّل إضافات كروم. الإضافات المدعومة هي WebExtension الخاصة بفايرفوكس والملفات المتوافقة معها فقط.
+> محرك Gecko لا يشغّل إضافات كروم. الإضافات المدعومة هي WebExtension الخاصة بفايرفوكس، والملفات المستوردة من الجهاز يجب أن تكون موقّعة من Mozilla. توجد إضافة مدمجة خفيفة (Roxy Shield) لتجربة النظام.
 
 ## Build / البناء
 

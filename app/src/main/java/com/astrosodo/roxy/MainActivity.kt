@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity(), BrowserTab.Host {
         }
         findViewById<ImageButton>(R.id.btnEngine).setOnClickListener { showEngineDialog() }
         findViewById<ImageButton>(R.id.btnTabs).setOnClickListener { showTabsDialog() }
-        findViewById<ImageButton>(R.id.btnMenu).setOnClickListener { drawer.openDrawer(androidx.core.view.GravityCompat.START) }
+        findViewById<ImageButton>(R.id.btnMenu).setOnClickListener { drawer.openDrawer(androidx.core.view.GravityCompat.END) }
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
             tabs.getOrNull(active)?.let { tab -> if (tab.canGoBack) tab.session.goBack() }
         }

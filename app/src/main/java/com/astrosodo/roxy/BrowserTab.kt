@@ -53,7 +53,7 @@ class BrowserTab(
                 hasUserGesture: Boolean
             ) {
                 this@BrowserTab.url = url
-                if (!url.isNullOrBlank() && !url.startsWith("about:")) {
+                if (!isPrivate && !url.isNullOrBlank() && !url.startsWith("about:")) {
                     HistoryStore.add("history", title, url)
                 }
                 host.onTabChanged(this@BrowserTab)
