@@ -23,7 +23,7 @@ class ListActivity : AppCompatActivity() {
 
         val title = if (kind == "bookmarks") getString(R.string.bookmarks) else getString(R.string.history)
         findViewById<TextView>(R.id.listTitle).text = title
-        title = title
+        this.title = title
 
         val container = findViewById<LinearLayout>(R.id.listContainer)
         val empty = findViewById<TextView>(R.id.emptyText)
